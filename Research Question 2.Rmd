@@ -69,6 +69,7 @@ This script attempts to assess sample representativeness by comparing Region Z t
 1.	The third research question asks whether the sample (recorded data) is representative of the population data (POP.rds) rather than the comparison between regions Z and SouthEast. 
 2.	t.test(RegionZ$Age ~ SouthEastern$Age) seems invalid. Maybe you were thinking about t.test(RegionZ$Age, SouthEastern$Age), where ~ should be replaced by ,
 3.	SouthEastern[!is.na(Age)] should be improved as you did not specify which data frame the Age is from. It is better to use SouthEastern[!is.na(SouthEastern$Age), ]  or subset(SouthEastern, !is.na(Age))
+4.	As for the most relevant dataset POP.rds, it counts by subgroup (region × gender × age band). To assess the representativeness, you may count the sample data based on the same subgroup. Then, for continuous variable age, consider using mean difference to assess, while for categorical variable gender, consider using Chi-square test to compare proportions. Before this, please first categorize age of sample data into bands
 
 Overall:
 1.The collaborative way can be more efficient with more interactivity. It seems that the teammates worked seperately to try to manage the 3 questions, causing an inconsistent process and bad coherence.
