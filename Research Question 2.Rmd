@@ -41,3 +41,34 @@ Region_SE <- read.csv(here("SouthEastRegionClean.csv"))
 
 ```
 
+#checker_feedback
+For Q1:
+1. Data reproducibility
+One main concern is that the analysis seems like to start with a pre-cleaned dataset (SouthEastRegionClean.csv), but no data cleaning steps have been provided. So it is unclear how the original data were processed and we are actually unable to apply the same data cleaning procedures to our own data and reproduce the full analysis.
+
+2. Completeness of the analysis
+The current analysis seems to focus only on the South East region. RQ1 lists several datasets, including: A/B/P, as well as the team data. I think these relevant datasets could be cleaned as well and combined before conducting the analysis. A clear justification could be provided for restricting the analysis to one dataset. 
+
+3. Stats and code quality
+The overall analytical structure is easy to follow. It is encouraging that the analysis goes beyond model fitting and attempts to see the model performance using graphical diagnostics and a goodness-of-fit test although the Hosmer–Lemeshow test is incomplete.
+There could be some improvements for the following :
+-The same logistic regression model is fitted twice in lines 11–14?
+-In the model summary part, ORs and CIs are not explicitly reported, making it difficult to interpret and compare the results.
+-It is unclear whether the study population has been restricted to individuals with ongoing health issues. It would be helpful to clarify the inclusion criteria and justify whether people without physical or mental health issues should be included.
+-Lack of descriptive analysis to show an overall impression when seeing the dataset.
+
+For Q2：
+1. Problem with data input: the data set we have is xlsx, without any csv. As a result, it is not suitable for us to use "read.csv". Maybe the "read.xlsx" function should be used
+
+2. great ideas in "I would combine all five regional data frames into a single cohort dataset; Convert Y/N into 1 = Yes, 0 = No; Create a composite indicator "Any_Health_Issue" with Any "Y" for Physical or Mental as 1, with "N" as 0; Then I would add covariates as factors (Region, Gender, BElief, Age); Then Drop missing values/NAs." It would be better if we clarify the exact method we are going to use, like the logistic regression model? How to write the codes for it? And the reasons why these factors should be adjusted.
+
+3. It's better to clean the data first and merge it before the formal analysis. This is also helpful during the reproduction from anyone esle.
+
+For Q3:
+This script attempts to assess sample representativeness by comparing Region Z to the SouthEastern region using age distributions. While the intent is clear, there are suggestions for revision.
+1.	The third research question asks whether the sample (recorded data) is representative of the population data (POP.rds) rather than the comparison between regions Z and SouthEast. 
+2.	t.test(RegionZ$Age ~ SouthEastern$Age) seems invalid. Maybe you were thinking about t.test(RegionZ$Age, SouthEastern$Age), where ~ should be replaced by ,
+3.	SouthEastern[!is.na(Age)] should be improved as you did not specify which data frame the Age is from. It is better to use SouthEastern[!is.na(SouthEastern$Age), ]  or subset(SouthEastern, !is.na(Age))
+
+Overall:
+1.The collaborative way can be more efficient with more interactivity. It seems that the teammates worked seperately to try to manage the 3 questions, causing an inconsistent process and bad coherence.
